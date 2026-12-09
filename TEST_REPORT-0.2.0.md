@@ -1,0 +1,27 @@
+# Отчёт 0.2.0
+
+Python 3.13.5; Python 3.14 и PyQt6 отсутствуют. GUI не проверен. compileall успешно.
+
+```text
+test_context_isolation (test_core.CoreTests.test_context_isolation) ... ok
+test_invalid (test_core.CoreTests.test_invalid) ... ok
+test_operator (test_core.CoreTests.test_operator) ... ok
+test_overflow (test_core.CoreTests.test_overflow) ... ok
+test_vectors (test_core.CoreTests.test_vectors) ... ok
+test_zero (test_core.CoreTests.test_zero) ... ok
+test_arithmetic_errors (test_expression.ExpressionTests.test_arithmetic_errors) ... ok
+test_context (test_expression.ExpressionTests.test_context) ... ok
+test_invalid (test_expression.ExpressionTests.test_invalid) ... ok
+test_limits (test_expression.ExpressionTests.test_limits) ... ok
+test_random_integer_arithmetic (test_expression.ExpressionTests.test_random_integer_arithmetic) ... ok
+test_random_invalid_or_valid (test_expression.ExpressionTests.test_random_invalid_or_valid) ... ok
+test_vectors (test_expression.ExpressionTests.test_vectors) ... ok
+test_compute_and_error (test_gui.GuiTests.test_compute_and_error) ... skipped 'PyQt6 отсутствует'
+test_expression_keypad (test_gui.GuiTests.test_expression_keypad) ... skipped 'PyQt6 отсутствует'
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.073s
+
+OK (skipped=2)
+
+```
