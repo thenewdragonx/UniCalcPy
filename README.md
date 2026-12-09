@@ -1,4 +1,4 @@
-# UniversalCalculator 0.9.2
+# UniversalCalculator 0.9.4
 Первый этап: независимое ядро Decimal (34 значащие цифры) и минимальное окно PyQt6. Целевая среда Python 3.13.
 
 ```sh
@@ -37,4 +37,7 @@ python -m unittest discover -s tests -v
 Предрелизная проверка: `python tools/release_check.py`. Релиз заблокирован без Python 3.13, PyQt6 и встроенных SVG.
 
 ## 0.9.1 — Python 3.13 и CI
-Целевая ветка Python 3.13, локально 3.13.5. GitHub Actions запускает тесты на Windows, Linux и macOS; `python tools/ci_tests.py` требует не менее 46 тестов без пропусков. Wheel публикуется только при успехе задания. Встроенные SVG заменяют Oxygen.
+Целевая ветка Python 3.13, локально 3.13.5. GitHub Actions запускает тесты на Windows, Linux и macOS; `python tools/ci_tests.py` требует не менее 48 тестов без пропусков. Wheel публикуется только при успехе задания. Встроенные SVG заменяют Oxygen.
+
+### Запуск из Qt Creator
+Выберите `universalcalculator/__main__.py` как запускаемый файл. Рабочий каталог может быть любым. Установите зависимости в выбранный интерпретатор: `python -m pip install PyQt6`. Альтернативно из корня проекта: `python -m universalcalculator`.
