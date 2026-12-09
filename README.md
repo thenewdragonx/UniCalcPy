@@ -1,4 +1,4 @@
-# UniversalCalculator 0.9.4
+# UniversalCalculator 0.9.5
 Первый этап: независимое ядро Decimal (34 значащие цифры) и минимальное окно PyQt6. Целевая среда Python 3.13.
 
 ```sh
