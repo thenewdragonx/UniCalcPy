@@ -182,7 +182,7 @@ class MainWindow(QMainWindow):
     def setup_actions(self):
         self.actions = {}
         def action(name, label, callback, icon, fallback, shortcut=None):
-            a = QAction(QIcon.fromTheme(icon, self.style().standardIcon(fallback)), label, self)
+            a = QAction(QIcon(str(Path(__file__).with_name("icons") / (name + ".svg"))), label, self)
             self.localize(a.setText, label)
             a.setObjectName(name)
             if shortcut is not None: a.setShortcut(shortcut)
@@ -231,7 +231,7 @@ class MainWindow(QMainWindow):
         group = QActionGroup(self); group.setExclusive(True)
         choices = []
         for index in range(combo.count()):
-            a = QAction(combo.itemText(index), group); a.setCheckable(True)
+            a = QAction(QIcon(str(Path(__file__).with_name("icons") / f"{prefix}{index}.svg")), combo.itemText(index), group); a.setCheckable(True)
             if prefix == 'mode': self.localize(a.setText, ('Инженерный','Программист')[index])
             a.setChecked(index == combo.currentIndex())
             a.triggered.connect(lambda checked=False, i=index: combo.setCurrentIndex(i))
@@ -282,7 +282,6 @@ class MainWindow(QMainWindow):
 
 def main():
     app = QApplication(sys.argv)
-    QIcon.setThemeName('oxygen')
     app.setOrganizationName('UniversalCalculator'); app.setApplicationName('UniversalCalculator')
     path = Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppConfigLocation)) / 'state.json'
     window = MainWindow(path); window.show()
