@@ -1,0 +1,2 @@
+# 0.9.6 — 2026-12-09
+Python 3.13.5: unittest discover -s tests -v: 52 tests, 46 passed, 6 skipped (PyQt6 missing), 0 failures, 2.760 s. compileall passed. Wheel built with pip wheel --no-deps --no-build-isolation; RECORD verified. Existing Windows/Linux 0.9.4 wheels verified and compared (23 payload files each). GitHub Actions 0.9.6 not run; macOS not confirmed. Release remains blocked pending GUI/CI evidence.

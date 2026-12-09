@@ -4,19 +4,32 @@ import csv
 import hashlib
 import io
 import sys
+from pathlib import PurePosixPath
 import zipfile
 
 
+def members(archive):
+    for name in archive.namelist():
+        parts = name.rstrip('/').split('/')
+        if any(part in ('', '.', '..') for part in parts) or '\\' in name or ':' in name or PurePosixPath(name).is_absolute():
+            raise ValueError(f'Unsafe ZIP member: {name}')
+    names = [n for n in archive.namelist() if not n.endswith('/')]
+    if len(names) != len(set(names)):
+        raise ValueError('Duplicate ZIP members')
+    return {n: archive.read(n) for n in names}
+
+
 def read_wheel(path):
+    path = str(path)
     with zipfile.ZipFile(path) as outer:
         if path.endswith('.whl'):
-            data = {n: outer.read(n) for n in outer.namelist() if not n.endswith('/')}
+            data = members(outer)
         else:
             names = [n for n in outer.namelist() if n.endswith('.whl')]
             if len(names) != 1:
                 raise ValueError('Expected exactly one wheel')
             with zipfile.ZipFile(io.BytesIO(outer.read(names[0]))) as wheel:
-                data = {n: wheel.read(n) for n in wheel.namelist() if not n.endswith('/')}
+                data = members(wheel)
     record, = [n for n in data if n.endswith('.dist-info/RECORD')]
     seen = set()
     for name, digest, size in csv.reader(io.StringIO(data[record].decode('utf-8'))):

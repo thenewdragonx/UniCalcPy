@@ -1,2 +1,3 @@
-# 0.9.5 — проверка
-Python 3.13.5: 48 тестов, 42 успешно, 6 GUI пропущены (PyQt6 отсутствует), 0 ошибок, 2.694 с. compileall успешно. Wheel собран локально без зависимостей и проверен по RECORD. Два предоставленных CI Wheel 0.9.4: 23 файла полезной нагрузки, совпадают после нормализации CRLF, контрольные суммы корректны. CI 0.9.5 не запускался; macOS не подтверждена. Релиз 1.0.0 не объявлен.
+# 0.9.7 — 2026-12-09
+
+Python 3.13.5: 53 tests, 47 passed, 6 skipped (PyQt6 absent), zero failures, 1.888 s. Unsafe ZIP paths tested in six subcases. compileall and wheel build passed. GitHub Actions not run; macOS unconfirmed.
